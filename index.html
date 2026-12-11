@@ -3,120 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Virtual Try-On — Enlightened LED</title>
+<title>jane iredale ColorLuxe Virtual Try-On</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap">
 <style>
 :root{
-  /* Enlightened LED brand — ink #190933 · indigo #5762D5 · teal #03AA9C · lime #ADE25D */
-  --ink:#190933; --indigo:#5762D5; --teal:#03AA9C; --lime:#ADE25D;
-  --bg:#150c28; --panel:#0b0518; --panel2:#07030f; --line:#2e2050;
-  --txt:#ece8f6; --dim:#9a90b8; --dim2:#6b5f8c;
-  --acc:#12beb0; --acc2:#7f89f0; --warn:#f2b23e; --good:#ADE25D; --bad:#f2706e;
-  --r:10px;
+  /* jane iredale — taken from janeiredale.com: terracotta #c87b67, cream #f0ede9, charcoal #433e3a */
+  --terra:#c87b67; --terra-dk:#a95a45; --blush:#f7ebe8; --cream:#f0ede9; --ink:#433e3a; --gold:#b9a273;
+  --bg:#f0ede9; --panel:#ffffff; --line:#e4ddd6;
+  --txt:#433e3a; --dim:#6f6862; --warn:#d99a2b; --good:#6f8f5a; --bad:#b7332c;
+  --r:4px;
+  --serif:"ivypresto-display","Cormorant Garamond",Georgia,serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
-a{color:var(--acc)}
-.wrap{max-width:1280px;margin:0 auto;padding:0 20px 60px}
+body{background:var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:1360px;margin:0 auto;padding:0 20px 60px}
 
 /* ---------- header ---------- */
-header{position:sticky;top:0;z-index:50;background:rgba(244,242,250,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hd{max-width:1280px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:11px}
-.brand img.mk{height:52px;width:auto;display:block}
-.brand .tag{display:block;font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--indigo);margin-top:5px}
-.brand .title{font-size:15px;font-weight:600;letter-spacing:.2px;color:var(--ink)}
-.hstats{margin-left:auto;display:flex;gap:26px;flex-wrap:wrap}
-.hstat{text-align:right}
-.hstat .k{font-size:10px;letter-spacing:.9px;text-transform:uppercase;color:var(--indigo)}
-.hstat .v{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
-.hstat .v.acc{color:var(--teal)}
-.hstat .v.good{color:#4f8f22}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.hd{max-width:1360px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.hd .ji{height:56px;width:auto;display:block}
+.partner{display:flex;align-items:center;gap:12px;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim)}
+.partner img{height:34px;width:auto;display:block}
 
-/* ---------- cards / grid ---------- */
+/* ---------- intro ---------- */
+.intro{text-align:center;padding:26px 0 20px}
+.eyebrow{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--terra-dk)}
+.intro h1{font:500 42px/1.1 var(--serif);margin:6px 0 8px}
+.intro p{margin:0 auto;max-width:640px;color:var(--dim)}
+
+/* ---------- layout ---------- */
 .grid{display:grid;gap:16px}
-.g2{grid-template-columns:2fr 1fr}
+.g2{grid-template-columns:3fr 2fr}
 @media(max-width:900px){.g2{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.card h3{margin:0 0 4px;font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--acc)}
-.card .sub{color:var(--dim2);font-size:12px;margin:0 0 14px}
-
-/* ---------- section headers ---------- */
-.sechd{display:flex;align-items:baseline;gap:12px;margin:30px 0 12px}
-.sechd:first-child{margin-top:0}
-.sechd h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.2px}
-.sechd span{color:var(--dim2);font-size:12px}
-.sechd-main{margin-top:34px;padding:16px 0 24px}
-.sechd-main h2{font-size:28px;letter-spacing:.1px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.card h3{margin:0;font:500 26px/1.2 var(--serif)}
+.card .sub{color:var(--dim);font-size:13px;margin:2px 0 14px}
 
 /* ---------- VTO stage ---------- */
 /* Let the SDK's iframe size itself naturally; the box just wraps snugly
    around whatever size it renders at, instead of forcing it to fill a box. */
-.stage{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);display:inline-flex;align-items:center;justify-content:center;padding:0;max-width:100%;overflow:hidden;margin:0 auto}
+.stage{position:relative;background:var(--blush);border-radius:var(--r);display:inline-flex;align-items:center;justify-content:center;padding:0;max-width:100%;overflow:hidden;margin:0 auto}
 #YMK-module{display:block;line-height:0}
 #YMK-module iframe{display:block !important;border:0 !important;max-width:100%;border-radius:var(--r)}
 .stage-placeholder{min-width:640px;min-height:480px;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:40px;color:var(--dim)}
+@media(max-width:700px){.stage-placeholder{min-width:0;min-height:360px}}
 .stage-wrap{display:flex;justify-content:center}
 .card-stage{display:flex;align-items:center;justify-content:center}
 .card-stage .stage-wrap{width:100%}
+.stage-placeholder .ico{width:56px;height:56px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--terra)}
+.stage-placeholder .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- SKU picker ---------- */
-.skus{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-@media(max-width:900px){.skus{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:700px){.skus{grid-template-columns:repeat(2,1fr)}}
-.g2 .skus{grid-template-columns:repeat(4,1fr)}
-.sku{appearance:none;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r);padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;color:var(--txt);font:inherit;transition:.15s}
-.sku:hover:not(:disabled){border-color:var(--acc2)}
-.sku:disabled{opacity:.45;cursor:not-allowed}
-.sku.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 16px rgba(18,190,176,.25)}
-.sku .swatch{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.15)}
-.sku .name{font-size:12.5px;font-weight:600}
-.sku .cat{font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:var(--dim2)}
-.stage-placeholder .ico{width:52px;height:52px;border-radius:50%;background:rgba(18,190,176,.12);display:flex;align-items:center;justify-content:center;color:var(--acc)}
-.stage-placeholder .ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- selected shade + picker ---------- */
+.selected{display:flex;align-items:center;gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:16px}
+.selected img{width:130px;height:130px;object-fit:cover}
+.selected .shade{font:500 30px/1.15 var(--serif)}
+.skus{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media(max-width:700px){.skus{grid-template-columns:repeat(3,1fr)}}
+.sku{appearance:none;background:none;border:1px solid transparent;border-radius:var(--r);padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:var(--txt);font:inherit;transition:.15s}
+.sku:hover{background:var(--blush)}
+.sku .swatch{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line)}
+.sku.on{border-color:var(--terra);background:var(--blush)}
+.sku.on .swatch{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--terra)}
+.sku .name{font-size:11.5px;line-height:1.2;text-align:center}
 
-.btn{appearance:none;display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#0b0518;border:1px solid var(--acc);font:inherit;font-size:13px;font-weight:600;letter-spacing:.2px;padding:11px 20px;border-radius:8px;cursor:pointer;transition:.15s;white-space:nowrap}
-.btn:hover{filter:brightness(1.12);box-shadow:0 0 18px rgba(18,190,176,.28)}
-.btn.ghost{background:transparent;color:var(--txt);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--acc);color:var(--acc);box-shadow:none}
-.btn[disabled]{opacity:.5;cursor:not-allowed;filter:none;box-shadow:none}
+.btn{appearance:none;background:var(--ink);color:#fff;border:1px solid var(--ink);font:inherit;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;padding:12px 22px;border-radius:var(--r);cursor:pointer;transition:.15s}
+.btn:hover{background:var(--terra-dk);border-color:var(--terra-dk)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
 
-/* ---------- status / consent ---------- */
-.status{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--dim2)}
-.dot.ok{background:var(--good);box-shadow:0 0 8px rgba(173,226,93,.6)}
+/* ---------- status (session panel shows with ?debug) ---------- */
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:#bdb5ad}
+.dot.ok{background:var(--good)}
 .dot.err{background:var(--bad)}
 .dot.pending{background:var(--warn)}
+#session{display:none;margin-top:18px}
+body.debug #session{display:block}
+.ro{display:flex;justify-content:space-between;gap:14px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}
 
-.ro{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line)}
-.ro:last-child{border-bottom:none}
-.ro .k{color:var(--dim);font-size:13px}
-.ro .v{font-variant-numeric:tabular-nums;font-weight:500;text-align:right;font-size:13px}
+/* ---------- product story ---------- */
+.story{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.story{grid-template-columns:1fr}}
+.story img{width:100%;height:100%;object-fit:cover;border-radius:var(--r);display:block}
 
-footer{border-top:1px solid var(--line);margin-top:40px;padding:20px;text-align:center;color:var(--dim2);font-size:11.5px}
+footer{border-top:1px solid var(--line);padding:20px;text-align:center;color:var(--dim);font-size:11.5px}
 </style>
 </head>
 <body>
 
 <header>
   <div class="hd">
-    <div class="brand">
-      <img class="mk" src="https://raw.githubusercontent.com/Vondraak/ELEDCalc/main/Enlightened%20LED_Logo_RGB.png" alt="Enlightened LED">
-      <div style="text-align:left;margin-left:125px">
-        <div class="title">Virtual Try-On</div>
-        <span class="tag">Powered by Perfect Corp · YouCam for Web</span>
-      </div>
-    </div>
-    <div class="hstats">
-      <div class="hstat"><span class="k">Module</span><div class="v" id="hstat-module">YMK</div></div>
-      <div class="hstat"><span class="k">Status</span><div class="v acc" id="hstat-status">Loading…</div></div>
-    </div>
+    <img class="ji" src="assets/jane-iredale-logo.png" alt="jane iredale — The Skincare Makeup">
+    <div class="partner"><span>Experience by</span><img src="assets/eled-logo.png" alt="Enlightened LED"></div>
   </div>
 </header>
 
 <div class="wrap">
 
-  <div class="sechd sechd-main"><h2>Live preview</h2><span>AR virtual try-on module</span></div>
+  <div class="intro">
+    <div class="eyebrow">Virtual try-on</div>
+    <h1>ColorLuxe Hydrating Cream Lipstick</h1>
+    <p>Rich-yet-weightless, pigment-packed lipstick that glides on smooth and wraps lips in moisture for bold payoff and lasting softness.</p>
+  </div>
 
   <div class="grid g2">
     <div class="card card-stage">
@@ -127,81 +115,113 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px;text-align:
           <div class="ico">
             <svg viewBox="0 0 24 24"><path d="M4 7V5a2 2 0 0 1 2-2h2M4 17v2a2 2 0 0 0 2 2h2M20 7V5a2 2 0 0 0-2-2h-2M20 17v2a2 2 0 0 1-2 2h-2"/><circle cx="12" cy="12" r="3"/></svg>
           </div>
-          <div id="stageMsg">Preparing virtual try-on module…</div>
+          <div id="stageMsg">Preparing virtual try-on…</div>
         </div>
       </div>
       </div>
     </div>
 
     <div class="card">
-      <h3>Products</h3>
-      <p class="sub">Jane Iredale ColorLuxe — tap a shade to apply</p>
+      <h3>Find your shade</h3>
+      <p class="sub">17 shades — tap one to try it on</p>
+      <div class="selected">
+        <img id="selImg" src="assets/shades/17135.jpg" alt="ColorLuxe Hydrating Cream Lipstick in Desert Rose">
+        <div>
+          <div class="eyebrow">ColorLuxe</div>
+          <div class="shade" id="selName">Desert Rose</div>
+          <span class="status"><span class="dot" id="dotSku"></span><span id="txtSku">Not applied yet</span></span>
+        </div>
+      </div>
       <div class="skus" id="skuGrid">
-        <button class="sku" data-sku="17200" data-name="Crystal" disabled>
-          <span class="swatch" style="background:#f2ece2"></span>
-          <span class="name">Crystal</span>
-          <span class="cat">Lip Glaze</span>
+        <button class="sku" data-sku="17135" data-name="Desert Rose" aria-pressed="false">
+          <span class="swatch" style="background:#be5754"></span>
+          <span class="name">Desert Rose</span>
         </button>
-        <button class="sku" data-sku="17202" data-name="Nectar" disabled>
-          <span class="swatch" style="background:#e8a888"></span>
-          <span class="name">Nectar</span>
-          <span class="cat">Lip Glaze</span>
+        <button class="sku" data-sku="17136" data-name="Copper Dune" aria-pressed="false">
+          <span class="swatch" style="background:#ce7867"></span>
+          <span class="name">Copper Dune</span>
         </button>
-        <button class="sku" data-sku="17201" data-name="Au Naturel" disabled>
-          <span class="swatch" style="background:#d9ab95"></span>
-          <span class="name">Au Naturel</span>
-          <span class="cat">Lip Glaze</span>
+        <button class="sku" data-sku="17123" data-name="Toffee" aria-pressed="false">
+          <span class="swatch" style="background:#ce8f78"></span>
+          <span class="name">Toffee</span>
         </button>
-        <button class="sku" data-sku="17205" data-name="Siren" disabled>
-          <span class="swatch" style="background:#c8102e"></span>
-          <span class="name">Siren</span>
-          <span class="cat">Lip Glaze</span>
+        <button class="sku" data-sku="17124" data-name="Bellini" aria-pressed="false">
+          <span class="swatch" style="background:#cf7c67"></span>
+          <span class="name">Bellini</span>
         </button>
-        <button class="sku" data-sku="17204" data-name="Juicy" disabled>
-          <span class="swatch" style="background:#c34068"></span>
-          <span class="name">Juicy</span>
-          <span class="cat">Lip Glaze</span>
+        <button class="sku" data-sku="17125" data-name="Rosebud" aria-pressed="false">
+          <span class="swatch" style="background:#c25f59"></span>
+          <span class="name">Rosebud</span>
         </button>
-        <button class="sku" data-sku="17203" data-name="Flush" disabled>
-          <span class="swatch" style="background:#d46b7c"></span>
-          <span class="name">Flush</span>
-          <span class="cat">Lip Glaze</span>
+        <button class="sku" data-sku="17131" data-name="Blush" aria-pressed="false">
+          <span class="swatch" style="background:#e77977"></span>
+          <span class="name">Blush</span>
         </button>
-        <button class="sku" data-sku="17206" data-name="Cherry Noir" disabled>
-          <span class="swatch" style="background:#5c1f28"></span>
-          <span class="name">Cherry Noir</span>
-          <span class="cat">Lip Glaze</span>
+        <button class="sku" data-sku="17132" data-name="Magnolia" aria-pressed="false">
+          <span class="swatch" style="background:#ce6f6b"></span>
+          <span class="name">Magnolia</span>
         </button>
-        <button class="sku" data-sku="17207" data-name="Amour" disabled>
-          <span class="swatch" style="background:#c98a7c"></span>
-          <span class="name">Amour</span>
-          <span class="cat">Lip Glaze</span>
+        <button class="sku" data-sku="17133" data-name="Tutu" aria-pressed="false">
+          <span class="swatch" style="background:#d57d7c"></span>
+          <span class="name">Tutu</span>
         </button>
-        <button class="sku" data-sku="17208" data-name="Dusk" disabled>
-          <span class="swatch" style="background:#a86f7a"></span>
-          <span class="name">Dusk</span>
-          <span class="cat">Lip Glaze</span>
+        <button class="sku" data-sku="17127" data-name="Sorbet" aria-pressed="false">
+          <span class="swatch" style="background:#d95c58"></span>
+          <span class="name">Sorbet</span>
         </button>
-        <button class="sku" data-sku="17209" data-name="Pink Suede" disabled>
-          <span class="swatch" style="background:#b8776c"></span>
-          <span class="name">Pink Suede</span>
-          <span class="cat">Lip Glaze</span>
+        <button class="sku" data-sku="17134" data-name="Peony" aria-pressed="false">
+          <span class="swatch" style="background:#df275b"></span>
+          <span class="name">Peony</span>
+        </button>
+        <button class="sku" data-sku="17129" data-name="Poppy" aria-pressed="false">
+          <span class="swatch" style="background:#e33028"></span>
+          <span class="name">Poppy</span>
+        </button>
+        <button class="sku" data-sku="17130" data-name="Candy Apple" aria-pressed="false">
+          <span class="swatch" style="background:#c22230"></span>
+          <span class="name">Candy Apple</span>
+        </button>
+        <button class="sku" data-sku="17120" data-name="Mulberry" aria-pressed="false">
+          <span class="swatch" style="background:#c2626e"></span>
+          <span class="name">Mulberry</span>
+        </button>
+        <button class="sku" data-sku="17121" data-name="Passionfruit" aria-pressed="false">
+          <span class="swatch" style="background:#853141"></span>
+          <span class="name">Passionfruit</span>
+        </button>
+        <button class="sku" data-sku="17122" data-name="Bordeaux" aria-pressed="false">
+          <span class="swatch" style="background:#782726"></span>
+          <span class="name">Bordeaux</span>
+        </button>
+        <button class="sku" data-sku="17128" data-name="Scarlet" aria-pressed="false">
+          <span class="swatch" style="background:#b7332c"></span>
+          <span class="name">Scarlet</span>
+        </button>
+        <button class="sku" data-sku="17126" data-name="Espresso" aria-pressed="false">
+          <span class="swatch" style="background:#5a3f31"></span>
+          <span class="name">Espresso</span>
         </button>
       </div>
-      <div style="margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-        <button class="btn ghost" id="btnReset" disabled>Reset all effects</button>
-        <span class="status"><span class="dot" id="dotSku"></span><span id="txtSku">No product applied</span></span>
+      <div style="margin-top:16px;text-align:center">
+        <button class="btn" id="btnReset" disabled>Remove lip color</button>
       </div>
 
-      <div class="sechd"><h2 style="font-size:13px">Session</h2></div>
-      <div class="ro"><span class="k">SDK</span><span class="v"><span class="status"><span class="dot" id="dotSdk"></span><span id="txtSdk">Loading</span></span></span></div>
-      <div class="ro"><span class="k">Module</span><span class="v"><span class="status"><span class="dot" id="dotModule"></span><span id="txtModule">Idle</span></span></span></div>
-      <div class="ro"><span class="k">Camera / Photo</span><span class="v" id="txtMode">—</span></div>
+      <div id="session">
+        <div class="ro"><span>SDK</span><span class="status"><span class="dot" id="dotSdk"></span><span id="txtSdk">Loading</span></span></div>
+        <div class="ro"><span>Module</span><span class="status"><span class="dot" id="dotModule"></span><span id="txtModule">Idle</span></span></div>
+        <div class="ro"><span>Camera / Photo</span><span id="txtMode">—</span></div>
+        <div class="ro"><span>Status</span><span id="hstat-status">Loading…</span></div>
+      </div>
     </div>
+  </div>
+
+  <div class="story">
+    <img src="assets/model-desert-rose.jpg" alt="Model wearing ColorLuxe in Desert Rose">
+    <img src="assets/features.jpg" alt="Highly pigmented color, smooth satin finish, creamy no-tug texture, rich-yet-weightless feel">
   </div>
 </div>
 
-<footer>Enlightened LED · Virtual Try-On experience embedded via Perfect Corp YouCam for Web SDK</footer>
+<footer>jane iredale · Virtual try-on powered by Perfect Corp YouCam · Experience by Enlightened LED</footer>
 
 <!-- ================= Perfect Corp YouCam for Web SDK loader ================= -->
 <script>
@@ -231,9 +251,42 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px;text-align:
   var stageMsg   = document.getElementById('stageMsg');
   var placeholder= document.getElementById('stagePlaceholder');
   var btnReset   = document.getElementById('btnReset');
+  var selImg     = document.getElementById('selImg');
+  var selName    = document.getElementById('selName');
+  if (/[?&]debug\b/.test(location.search)) document.body.classList.add('debug');
   var skuButtons = Array.prototype.slice.call(document.querySelectorAll('.sku'));
   var dotSku     = document.getElementById('dotSku');
   var txtSku     = document.getElementById('txtSku');
+
+  // Shades can be browsed before a face is on screen; the product shot follows
+  // the tap, and the look is applied once the try-on is ready.
+  function clearShade(){
+    skuButtons.forEach(function(b){ b.classList.remove('on'); b.setAttribute('aria-pressed','false'); });
+    dotSku.className = 'dot';
+    txtSku.textContent = 'Not applied yet';
+  }
+  var pending = null;
+  function applyShade(btn){
+    if (!window.YMK || !YMK.isLoaded()) { pending = btn; txtSku.textContent = 'Starting try-on…'; return; }
+    pending = null;
+    YMK.applyMakeupBySku(btn.dataset.sku, function () {
+      dotSku.className = 'dot ok';
+      txtSku.textContent = 'You’re wearing it';
+    });
+  }
+  skuButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var already = btn.classList.contains('on');
+      clearShade();
+      if (already) { pending = null; if (window.YMK && YMK.isLoaded()) YMK.reset(); return; }
+      btn.classList.add('on');
+      btn.setAttribute('aria-pressed','true');
+      selName.textContent = btn.dataset.name;
+      selImg.src = 'assets/shades/' + btn.dataset.sku + '.jpg';
+      selImg.alt = 'ColorLuxe Hydrating Cream Lipstick in ' + btn.dataset.name;
+      applyShade(btn);
+    });
+  });
 
   function setSdkState(ok, label){
     dotSdk.className = 'dot ' + (ok === true ? 'ok' : ok === false ? 'err' : 'pending');
@@ -289,8 +342,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px;text-align:
       setModuleState('ok', 'Loaded');
       // A face image is now on canvas — applyMakeupBySku only works once
       // isLoaded() is true, so this is when we unlock the product picker.
-      skuButtons.forEach(function(b){ b.disabled = false; });
       btnReset.disabled = false;
+      if (pending) applyShade(pending);
     });
     YMK.addEventListener('closed', function () {
       setModuleState('pending', 'Hidden');
@@ -300,41 +353,18 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px;text-align:
       txtMode.textContent = '—';
       placeholder.style.display = 'flex';
       stageMsg.textContent = 'Session closed.';
-      skuButtons.forEach(function(b){ b.disabled = true; b.classList.remove('on'); });
       btnReset.disabled = true;
-      dotSku.className = 'dot';
-      txtSku.textContent = 'No product applied';
+      pending = null;
+      clearShade();
     });
     YMK.addEventListener('invalidArgs', function () {
-      txtSku.textContent = 'That SKU ID was rejected — replace the placeholder with a real ID from Perfect Console.';
+      txtSku.textContent = 'This shade isn’t available in the try-on yet';
       dotSku.className = 'dot err';
     });
 
-    // Product picker — toggle behaviour: clicking the active SKU resets it,
-    // clicking another applies it (and only ever one active at a time).
-    skuButtons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (!YMK.isLoaded()) return;
-        var already = btn.classList.contains('on');
-        skuButtons.forEach(function(b){ b.classList.remove('on'); });
-        if (already) {
-          YMK.reset();
-          dotSku.className = 'dot';
-          txtSku.textContent = 'No product applied';
-          return;
-        }
-        YMK.applyMakeupBySku(btn.dataset.sku, function () {
-          btn.classList.add('on');
-          dotSku.className = 'dot ok';
-          txtSku.textContent = btn.dataset.name + ' applied';
-        });
-      });
-    });
     btnReset.addEventListener('click', function () {
       YMK.reset();
-      skuButtons.forEach(function(b){ b.classList.remove('on'); });
-      dotSku.className = 'dot';
-      txtSku.textContent = 'No product applied';
+      clearShade();
     });
 
     // Auto-launch the try-on session — there's no manual launch button.
